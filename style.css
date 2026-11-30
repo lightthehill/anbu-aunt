@@ -1,0 +1,274 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Gaegu', cursive, sans-serif;
+  background: #ffffff;
+  color: #111111;
+  height: 100dvh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 원본 그림(6000 x 12334) 비율 그대로 맞춘 무대.
+   안의 모든 위치는 이 무대 기준 % 라서 그림과 정확히 겹친다. */
+.stage {
+  position: relative;
+  aspect-ratio: 6000 / 12334;
+  height: min(100dvh, calc(100vw * 12334 / 6000));
+  container-type: size;
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+}
+
+.screen[hidden] {
+  display: none;
+}
+
+.scene-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* 역할 표시 (오른쪽 위, 작게) */
+.role-badge {
+  position: absolute;
+  top: 4.2%;
+  right: 7%;
+  z-index: 10;
+  font-size: 4.4cqw;
+  font-weight: 700;
+  color: #999;
+  pointer-events: none;
+}
+
+/* ---------- 버튼 (기록보기 / 콕 / 마이크) ---------- */
+.icon-btn {
+  position: absolute;
+  z-index: 6;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: transform 0.18s cubic-bezier(.3, 1.6, .5, 1);
+  transform-origin: center;
+}
+
+.icon-btn img {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+}
+
+/* 마우스를 올리면 살짝 커짐 */
+@media (hover: hover) {
+  .icon-btn:hover {
+    transform: scale(1.12);
+  }
+}
+
+/* 손가락을 대고 있는 동안 커짐 (터치) / 마우스 누르는 동안 */
+.icon-btn:active,
+.icon-btn.pressed {
+  transform: scale(1.16);
+}
+
+.icon-btn:focus-visible {
+  outline: 2px dashed #111;
+  outline-offset: 4px;
+}
+
+/* 레이아웃 그림에서 잰 위치 */
+.btn-record {
+  left: 11.12%;
+  top: 4.67%;
+  width: 11.07%;
+}
+
+.btn-poke {
+  left: 22.13%;
+  top: 80.61%;
+  width: 21.52%;
+}
+
+.btn-mic {
+  left: 56.3%;
+  top: 80.32%;
+  width: 21.52%;
+}
+
+.btn-mic.recording img {
+  animation: pulseMic 1s infinite ease-in-out;
+}
+
+@keyframes pulseMic {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* ---------- 콕 찌르기 문구 (이모 1·2 / 할머니 1·2) ---------- */
+.poke-caption {
+  position: absolute;
+  left: 5%;
+  width: 90%;
+  top: 38.4%;
+  text-align: center;
+  font-size: 5.6cqw;
+  font-weight: 700;
+  color: #111;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* ---------- 말풍선 위 텍스트 (이모 3 / 할머니 3) ---------- */
+.talk-time {
+  position: absolute;
+  right: 8.6%;
+  top: 38.7%;
+  font-size: 3.2cqw;
+  font-weight: 700;
+  color: #111;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.talk-text {
+  position: absolute;
+  left: 11%;
+  width: 78%;
+  top: 34.6%;
+  height: 4.4%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 6.4cqw;
+  font-weight: 700;
+  line-height: 1.12;
+  color: #111;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.talk-text.listening {
+  color: #888;
+}
+
+.status-banner {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92%;
+  font-size: 4.6cqw;
+  font-weight: 700;
+  color: #555;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  z-index: 7;
+}
+
+/* ---------- 기록 보기 화면 ---------- */
+.history-screen {
+  background: #fff;
+}
+
+.history-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12.6%;
+  bottom: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* 새 기록 그림 비율에 맞춘 여백 (얼굴 + 네모 칸) */
+  padding: 0 3.4% 6% 4.1%;
+  scrollbar-width: none;
+}
+
+.history-list::-webkit-scrollbar {
+  display: none;
+}
+
+.history-item {
+  position: relative;
+  width: 100%;
+  margin-bottom: 4cqw;
+  animation: popIn 0.35s ease-out both;
+}
+
+.history-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+}
+
+.history-item .bubble-text {
+  position: absolute;
+  left: 26%;
+  right: 4.5%;
+  top: 13%;
+  height: 54%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 5.4cqw;
+  font-weight: 700;
+  line-height: 1.12;
+  color: #111;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.history-item .bubble-time {
+  position: absolute;
+  bottom: 15%;
+  right: 5%;
+  font-size: 2.8cqw;
+  font-weight: 700;
+  color: #111;
+}
+
+.history-empty {
+  margin-top: 40%;
+  text-align: center;
+  font-size: 6cqw;
+  font-weight: 700;
+  color: #aaa;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>안부 콕 - 할머니 화면</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stage">
+    <span class="role-badge">할머니 화면</span>
+
+    <!-- 기본 화면 -->
+    <section id="mainScreen" class="screen">
+      <img id="sceneImg" class="scene-img" src="img/home.jpg" alt="이모와 할머니" />
+      <div id="talkText" class="talk-text" hidden></div>
+      <span id="talkTime" class="talk-time" hidden></span>
+      <div id="pokeCaption" class="poke-caption" hidden></div>
+
+      <button id="recordBtn" class="icon-btn btn-record" type="button" aria-label="기록 보기">
+        <img src="img/icon-record.png" alt="" />
+      </button>
+      <button id="pokeBtn" class="icon-btn btn-poke" type="button" aria-label="콕 찌르기">
+        <img src="img/icon-poke.png" alt="" />
+      </button>
+      <button id="voiceBtn" class="icon-btn btn-mic" type="button" aria-label="말하기" aria-pressed="false">
+        <img src="img/icon-mic.png" alt="" />
+      </button>
+
+      <div id="statusBanner" class="status-banner"></div>
+    </section>
+
+    <!-- 기록 보기 화면 -->
+    <section id="historyScreen" class="screen history-screen" hidden>
+      <button id="backBtn" class="icon-btn btn-record" type="button" aria-label="돌아가기">
+        <img src="img/icon-record.png" alt="" />
+      </button>
+      <div id="historyList" class="history-list"></div>
+    </section>
+  </div>
+
+  <script>window.CURRENT_ROLE = 'grandma';</script>
+  <script src="app.js"></script>
+</body>
+</html>
