@@ -6,7 +6,7 @@
 
   // 서로 다른 기기 연동 시 Firebase Realtime Database URL 입력
   const firebaseConfig = {
-    databaseURL: ""
+    databaseURL: "https://console.firebase.google.com/project/anbu-poke/database/anbu-poke-default-rtdb/data/~2F"
   };
 
   // 콕 찌르기 했을 때 화면에 뜨는 문구
