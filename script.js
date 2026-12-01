@@ -114,7 +114,7 @@
         talkText.textContent = state.message || '';
         if (state.listening) talkText.classList.add('listening');
       }
-      fitText(talkText, 6.4, 3.2);
+      fitText(talkText, 8, 4);
     } else {
       sceneImg.src = IMAGES.home;
     }
@@ -181,7 +181,7 @@
       wrap.append(img, text, time);
       historyList.appendChild(wrap);
 
-      const fit = () => fitText(text, 5.4, 2.6);
+      const fit = () => fitText(text, 7, 3.4);
       if (img.complete) fit(); else img.addEventListener('load', fit, { once: true });
     });
 
@@ -442,6 +442,6 @@
   });
 
   window.addEventListener('resize', () => {
-    if (!talkText.hidden) fitText(talkText, 6.4, 3.2);
+    if (!talkText.hidden) fitText(talkText, 8, 4);
   });
 })();
