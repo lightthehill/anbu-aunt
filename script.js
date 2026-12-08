@@ -84,6 +84,7 @@
   }
 
   let currentState = { mode: 'idle' };
+  let isRecording = false;
 
   function renderState(state) {
     if (!state) return;
@@ -94,6 +95,7 @@
     talkText.classList.remove('listening');
     talkTime.hidden = true;
     pokeCaption.hidden = true;
+    updateButtons();
 
     if (state.mode === 'poke_aunt' || state.mode === 'poke_grandma') {
       const who = state.mode === 'poke_aunt' ? 'aunt' : 'grandma';
@@ -114,10 +116,19 @@
         talkText.textContent = state.message || '';
         if (state.listening) talkText.classList.add('listening');
       }
-      fitText(talkText, 8, 4);
+      fitText(talkText, 9, 4.5);
     } else {
       sceneImg.src = IMAGES.home;
     }
+  }
+
+  // 내가 누른 버튼만 색칠: 콕 → 콕 아이콘, 마이크 → 마이크 아이콘
+  function updateButtons() {
+    const mine = currentState.sender === CURRENT_ROLE;
+    const poked = mine && (currentState.mode === 'poke_aunt' || currentState.mode === 'poke_grandma');
+    const talked = isRecording || (mine && currentState.mode === 'voice');
+    pokeBtn.classList.toggle('active', poked);
+    voiceBtn.classList.toggle('active', talked);
   }
 
   /* ---------- 기록 ---------- */
@@ -181,7 +192,7 @@
       wrap.append(img, text, time);
       historyList.appendChild(wrap);
 
-      const fit = () => fitText(text, 7, 3.4);
+      const fit = () => fitText(text, 7.5, 3.4);
       if (img.complete) fit(); else img.addEventListener('load', fit, { once: true });
     });
 
@@ -292,7 +303,6 @@
   /* ---------- 마이크 (한 번 누르면 시작, 다시 누르면 끝) ---------- */
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   let recognition = null;
-  let isRecording = false;
   let finalText = '';
   let interimText = '';
   let stopRequested = false;
@@ -335,6 +345,7 @@
     isRecording = on;
     voiceBtn.classList.toggle('recording', on);
     voiceBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    updateButtons();
   }
 
   function fallbackTextPrompt(reasonMsg) {
@@ -442,6 +453,6 @@
   });
 
   window.addEventListener('resize', () => {
-    if (!talkText.hidden) fitText(talkText, 8, 4);
+    if (!talkText.hidden) fitText(talkText, 9, 4.5);
   });
 })();

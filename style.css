@@ -90,6 +90,11 @@ body {
   }
 }
 
+/* 눌린 상태: 색칠된 아이콘으로 바뀜 */
+.icon-btn .icon-on { display: none; }
+.icon-btn.active .icon-off { display: none; }
+.icon-btn.active .icon-on { display: block; }
+
 /* 손가락을 대고 있는 동안 커짐 (터치) / 마우스 누르는 동안 */
 .icon-btn:active,
 .icon-btn.pressed {
@@ -103,21 +108,21 @@ body {
 
 /* 레이아웃 그림에서 잰 위치 */
 .btn-record {
-  left: 11.12%;
-  top: 4.67%;
-  width: 11.07%;
+  left: 11.33%;
+  top: 4.41%;
+  width: 11.94%;
 }
 
 .btn-poke {
-  left: 22.13%;
-  top: 80.61%;
-  width: 21.52%;
+  left: 19.87%;
+  top: 80.21%;
+  width: 25.8%;
 }
 
 .btn-mic {
-  left: 56.3%;
-  top: 80.32%;
-  width: 21.52%;
+  left: 54%;
+  top: 80.21%;
+  width: 25.73%;
 }
 
 .btn-mic.recording img {
@@ -147,9 +152,9 @@ body {
 /* ---------- 말풍선 위 텍스트 (이모 3 / 할머니 3) ---------- */
 .talk-time {
   position: absolute;
-  right: 8.6%;
-  top: 38.4%;
-  font-size: 4.2cqw;
+  right: 7.5%;
+  top: 36.3%;
+  font-size: 4.4cqw;
   font-weight: 400;
   color: #111;
   pointer-events: none;
@@ -158,15 +163,15 @@ body {
 
 .talk-text {
   position: absolute;
-  left: 18%;
-  width: 64%;
-  top: 34.4%;
-  height: 5.8%;
+  left: 8%;
+  width: 84%;
+  top: 29.9%;
+  height: 6.4%;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-size: 8cqw;
+  font-size: 9cqw;
   font-weight: 400;
   line-height: 1.12;
   color: #111;
@@ -206,12 +211,12 @@ body {
   position: absolute;
   left: 0;
   right: 0;
-  top: 12.6%;
+  top: 13.5%;
   bottom: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   /* 새 기록 그림 비율에 맞춘 여백 (얼굴 + 네모 칸) */
-  padding: 0 3.4% 6% 4.1%;
+  padding: 0 0 6% 0;
   scrollbar-width: none;
 }
 
@@ -222,7 +227,7 @@ body {
 .history-item {
   position: relative;
   width: 100%;
-  margin-bottom: 4cqw;
+  margin-bottom: 3cqw;
   animation: popIn 0.35s ease-out both;
 }
 
@@ -235,15 +240,15 @@ body {
 
 .history-item .bubble-text {
   position: absolute;
-  left: 26%;
-  right: 4.5%;
-  top: 13%;
-  height: 54%;
+  left: 32.5%;
+  right: 6%;
+  top: 16%;
+  height: 52%;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-size: 7cqw;
+  font-size: 7.5cqw;
   font-weight: 400;
   line-height: 1.12;
   color: #111;
@@ -253,11 +258,16 @@ body {
 
 .history-item .bubble-time {
   position: absolute;
-  bottom: 12%;
-  right: 5%;
+  bottom: 10%;
+  right: 5.5%;
   font-size: 3.8cqw;
   font-weight: 400;
   color: #111;
+}
+
+.history-item.from-aunt .bubble-time {
+  bottom: 16%;
+  right: 7%;
 }
 
 .history-empty {

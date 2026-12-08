@@ -21,13 +21,16 @@
       <div id="pokeCaption" class="poke-caption" hidden></div>
 
       <button id="recordBtn" class="icon-btn btn-record" type="button" aria-label="기록 보기">
-        <img src="img/icon-record.png" alt="" />
+        <img class="icon-off" src="img/icon-record.png" alt="" />
+        <img class="icon-on" src="img/icon-record-on.png" alt="" />
       </button>
       <button id="pokeBtn" class="icon-btn btn-poke" type="button" aria-label="콕 찌르기">
-        <img src="img/icon-poke.png" alt="" />
+        <img class="icon-off" src="img/icon-poke.png" alt="" />
+        <img class="icon-on" src="img/icon-poke-on.png" alt="" />
       </button>
       <button id="voiceBtn" class="icon-btn btn-mic" type="button" aria-label="말하기" aria-pressed="false">
-        <img src="img/icon-mic.png" alt="" />
+        <img class="icon-off" src="img/icon-mic.png" alt="" />
+        <img class="icon-on" src="img/icon-mic-on.png" alt="" />
       </button>
 
       <div id="statusBanner" class="status-banner"></div>
@@ -35,8 +38,9 @@
 
     <!-- 기록 보기 화면 -->
     <section id="historyScreen" class="screen history-screen" hidden>
-      <button id="backBtn" class="icon-btn btn-record" type="button" aria-label="돌아가기">
-        <img src="img/icon-record.png" alt="" />
+      <button id="backBtn" class="icon-btn btn-record active" type="button" aria-label="돌아가기">
+        <img class="icon-off" src="img/icon-record.png" alt="" />
+        <img class="icon-on" src="img/icon-record-on.png" alt="" />
       </button>
       <div id="historyList" class="history-list"></div>
     </section>
