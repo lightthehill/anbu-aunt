@@ -63,6 +63,12 @@
     return stageW;
   }
 
+  // 화면 아래 안내 문구: 두 줄까지 감싸고, 그래도 넘치면 글자를 줄여 끝까지 보이게
+  function setStatus(msg) {
+    statusBanner.textContent = msg;
+    if (msg) fitText(statusBanner, 5.2, 3.2);
+  }
+
   /* ---------- 장면 렌더링 ---------- */
   let loopTimer = null;
 
@@ -209,7 +215,7 @@
     if (historyRef && fb) {
       // 저장되면 onValue 가 화면을 갱신한다
       fb.push(historyRef, clean).catch(() => {
-        statusBanner.textContent = '기록 저장에 실패했어요. 인터넷 연결을 확인해 주세요';
+        setStatus('기록 저장에 실패했어요. 인터넷 연결을 확인해 주세요');
       });
       return;
     }
@@ -299,14 +305,14 @@
         onHistoryUpdate(toHistoryList(snap.val()));
       });
     }).catch(() => {
-      statusBanner.textContent = '실시간 연결 실패 — 같은 브라우저 창끼리만 동기화돼요';
+      setStatus('실시간 연결 실패 — 같은 브라우저 창끼리만 동기화돼요');
     });
   }
 
   /* ---------- 콕 ---------- */
   pokeBtn.addEventListener('click', () => {
     publishState({ mode: CURRENT_ROLE === 'aunt' ? 'poke_aunt' : 'poke_grandma', sender: CURRENT_ROLE });
-    statusBanner.textContent = '';
+    setStatus('');
   });
 
   /* ---------- 터치할 때도 버튼이 커지도록 ---------- */
@@ -369,7 +375,7 @@
     const example = CURRENT_ROLE === 'aunt' ? '집에 잘 도착하셨어요?' : '경로당에 도착했어';
     const manual = prompt(`${reasonMsg}\n보낼 말을 적어 주세요:`, example);
     if (manual && manual.trim()) sendMessage(manual);
-    statusBanner.textContent = '';
+    setStatus('');
   }
 
   function finishRecording() {
@@ -378,10 +384,10 @@
     finalText = '';
     interimText = '';
     if (sendMessage(text)) {
-      statusBanner.textContent = '';
+      setStatus('');
     } else {
       publishState({ mode: 'idle' });
-      statusBanner.textContent = '잘 못 들었어요. 다시 눌러 말씀해 주세요';
+      setStatus('잘 못 들었어요. 다시 눌러 말씀해 주세요');
     }
   }
 
@@ -447,7 +453,7 @@
     try {
       recognition.start();
       setRecordingUI(true);
-      statusBanner.textContent = '듣는 중… 다 말하면 마이크를 다시 눌러 주세요';
+      setStatus('듣는 중… 다 말하면 마이크를 다시 눌러 주세요');
       publishState({ mode: 'voice', sender: CURRENT_ROLE, listening: true, message: '' });
     } catch (e) {
       recognition = null;
@@ -458,7 +464,7 @@
   voiceBtn.addEventListener('click', () => {
     if (isRecording) {
       stopRequested = true;
-      statusBanner.textContent = '';
+      setStatus('');
       if (recognition) {
         try { recognition.stop(); } catch (_) { finishRecording(); }
       } else {
