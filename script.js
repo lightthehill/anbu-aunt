@@ -203,22 +203,40 @@
     }
   }
 
+  // 기록은 한 줄씩 Firebase 에 추가한다 (전체를 덮어쓰지 않음)
   function addHistory(entry) {
-    history = [...history, entry].slice(-HISTORY_LIMIT);
+    const clean = { sender: entry.sender, text: String(entry.text || ''), time: entry.time || Date.now() };
+    if (historyRef && fb) {
+      // 저장되면 onValue 가 화면을 갱신한다
+      fb.push(historyRef, clean).catch(() => {
+        statusBanner.textContent = '기록 저장에 실패했어요. 인터넷 연결을 확인해 주세요';
+      });
+      return;
+    }
+    history = [...history, clean].slice(-HISTORY_LIMIT);
     saveHistory();
   }
 
   function saveHistory() {
     localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
     channel.postMessage({ type: 'history', list: history });
-    if (historyRef && fb) fb.set(historyRef, history);
     if (!historyScreen.hidden) renderHistory();
   }
 
   function onHistoryUpdate(list) {
     if (!Array.isArray(list)) return;
     history = list;
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
     if (!historyScreen.hidden) renderHistory();
+  }
+
+  // Firebase 값(배열이든 객체든) → 시간순 목록. 콘솔에서 지우면 빈 목록.
+  function toHistoryList(val) {
+    if (!val) return [];
+    return Object.values(val)
+      .filter((h) => h && h.sender && h.text)
+      .sort((a, b) => (a.time || 0) - (b.time || 0))
+      .slice(-HISTORY_LIMIT);
   }
 
   /* ---------- 화면 전환 (기록 보기는 내 화면에서만) ---------- */
@@ -278,8 +296,7 @@
       historyRef = dbMod.ref(db, 'anbu_kok/history');
       dbMod.onValue(stateRef, (snap) => { if (snap.val()) renderState(snap.val()); });
       dbMod.onValue(historyRef, (snap) => {
-        const val = snap.val();
-        if (val) onHistoryUpdate(Array.isArray(val) ? val : Object.values(val));
+        onHistoryUpdate(toHistoryList(snap.val()));
       });
     }).catch(() => {
       statusBanner.textContent = '실시간 연결 실패 — 같은 브라우저 창끼리만 동기화돼요';
