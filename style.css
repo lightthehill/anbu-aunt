@@ -23,8 +23,6 @@ body {
   -webkit-user-select: none;
 }
 
-/* 원본 그림(6000 x 12334) 비율 그대로 맞춘 무대.
-   안의 모든 위치는 이 무대 기준 % 라서 그림과 정확히 겹친다. */
 .stage {
   position: relative;
   aspect-ratio: 6000 / 12334;
@@ -51,7 +49,6 @@ body {
   pointer-events: none;
 }
 
-/* 역할 표시 (오른쪽 위, 작게) */
 .role-badge {
   position: absolute;
   top: 4.2%;
@@ -63,7 +60,6 @@ body {
   pointer-events: none;
 }
 
-/* ---------- 버튼 (기록보기 / 콕 / 마이크) ---------- */
 .icon-btn {
   position: absolute;
   z-index: 6;
@@ -83,19 +79,16 @@ body {
   pointer-events: none;
 }
 
-/* 마우스를 올리면 살짝 커짐 */
 @media (hover: hover) {
   .icon-btn:hover {
     transform: scale(1.12);
   }
 }
 
-/* 눌린 상태: 색칠된 아이콘으로 바뀜 */
 .icon-btn .icon-on { display: none; }
 .icon-btn.active .icon-off { display: none; }
 .icon-btn.active .icon-on { display: block; }
 
-/* 손가락을 대고 있는 동안 커짐 (터치) / 마우스 누르는 동안 */
 .icon-btn:active,
 .icon-btn.pressed {
   transform: scale(1.16);
@@ -106,7 +99,6 @@ body {
   outline-offset: 4px;
 }
 
-/* 레이아웃 그림에서 잰 위치 */
 .btn-record {
   left: 11.33%;
   top: 4.41%;
@@ -134,7 +126,6 @@ body {
   50% { transform: scale(1.08); }
 }
 
-/* ---------- 콕 찌르기 문구 (이모 1·2 / 할머니 1·2) ---------- */
 .poke-caption {
   position: absolute;
   left: 5%;
@@ -149,7 +140,6 @@ body {
   z-index: 4;
 }
 
-/* ---------- 말풍선 위 텍스트 (이모 3 / 할머니 3) ---------- */
 .talk-time {
   position: absolute;
   right: 7.5%;
@@ -205,7 +195,6 @@ body {
   z-index: 7;
 }
 
-/* ---------- 기록 보기 화면 ---------- */
 .history-screen {
   background: #fff;
 }
@@ -218,7 +207,6 @@ body {
   bottom: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  /* 새 기록 그림 비율에 맞춘 여백 (얼굴 + 네모 칸) */
   padding: 0 0 6% 0;
   scrollbar-width: none;
 }

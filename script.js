@@ -1,15 +1,11 @@
-/* 안부 콕 — 이모 / 할머니 화면 공용 스크립트
-   각 HTML 에서 window.CURRENT_ROLE = 'aunt' | 'grandma' 를 먼저 정한다. */
 (function () {
   const CURRENT_ROLE = window.CURRENT_ROLE || 'aunt';
   const OTHER_ROLE = CURRENT_ROLE === 'aunt' ? 'grandma' : 'aunt';
 
-  // 서로 다른 기기 연동 시 Firebase Realtime Database URL 입력
   const firebaseConfig = {
     databaseURL: "https://anbu-poke-default-rtdb.asia-southeast1.firebasedatabase.app/"
   };
 
-  // 콕 찌르기 했을 때 화면에 뜨는 문구
   const POKE_CAPTIONS = {
     aunt: '성윤이가 콕 찌르기 했어요 !',
     grandma: '엄마가 콕 찌르기 했어요 !'
@@ -30,13 +26,11 @@
     historyGrandma: 'img/history-grandma.png'
   };
 
-  // 깜빡임 방지용 미리 불러오기
   Object.values(IMAGES).flat().forEach((src) => {
     const img = new Image();
     img.src = src;
   });
 
-  /* ---------- DOM ---------- */
   const $ = (id) => document.getElementById(id);
   const mainScreen = $('mainScreen');
   const historyScreen = $('historyScreen');
@@ -51,7 +45,6 @@
   const pokeBtn = $('pokeBtn');
   const voiceBtn = $('voiceBtn');
 
-  /* ---------- 글자 크기 자동 맞춤 (말풍선 밖으로 안 넘치게) ---------- */
   function fitText(el, maxCqw, minCqw) {
     const stageW = el.closest('.stage').clientWidth || 1;
     let size = maxCqw;
@@ -63,13 +56,11 @@
     return stageW;
   }
 
-  // 화면 아래 안내 문구: 두 줄까지 감싸고, 그래도 넘치면 글자를 줄여 끝까지 보이게
   function setStatus(msg) {
     statusBanner.textContent = msg;
     if (msg) fitText(statusBanner, 5.2, 3.2);
   }
 
-  /* ---------- 장면 렌더링 ---------- */
   let loopTimer = null;
 
   function stopLoop() {
@@ -128,7 +119,6 @@
     }
   }
 
-  // 내가 누른 버튼만 색칠: 콕 → 콕 아이콘, 마이크 → 마이크 아이콘
   function updateButtons() {
     const mine = currentState.sender === CURRENT_ROLE;
     const poked = mine && (currentState.mode === 'poke_aunt' || currentState.mode === 'poke_grandma');
@@ -137,7 +127,6 @@
     voiceBtn.classList.toggle('active', talked);
   }
 
-  /* ---------- 기록 ---------- */
   let history = loadHistory();
 
   function loadHistory() {
@@ -151,19 +140,16 @@
 
   const pad = (n) => String(n).padStart(2, '0');
 
-  // 00:00
   function formatClock(ts) {
     const d = new Date(ts);
     return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
   }
 
-  // 0000/00/00 00:00
   function formatTime(ts) {
     const d = new Date(ts);
     return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${formatClock(ts)}`;
   }
 
-  // 이모 화면 → 할머니가 보낸 말, 할머니 화면 → 이모가 보낸 말
   function renderHistory(scrollToEnd = true) {
     const items = history.filter((h) => h.sender === OTHER_ROLE);
     historyList.innerHTML = '';
@@ -178,7 +164,6 @@
       return;
     }
 
-    // 위가 과거, 아래로 갈수록 최신
     items.forEach((item) => {
       const wrap = document.createElement('div');
       wrap.className = `history-item from-${item.sender}`;
@@ -209,11 +194,9 @@
     }
   }
 
-  // 기록은 한 줄씩 Firebase 에 추가한다 (전체를 덮어쓰지 않음)
   function addHistory(entry) {
     const clean = { sender: entry.sender, text: String(entry.text || ''), time: entry.time || Date.now() };
     if (historyRef && fb) {
-      // 저장되면 onValue 가 화면을 갱신한다
       fb.push(historyRef, clean).catch(() => {
         setStatus('기록 저장에 실패했어요. 인터넷 연결을 확인해 주세요');
       });
@@ -236,7 +219,6 @@
     if (!historyScreen.hidden) renderHistory();
   }
 
-  // Firebase 값(배열이든 객체든) → 시간순 목록. 콘솔에서 지우면 빈 목록.
   function toHistoryList(val) {
     if (!val) return [];
     return Object.values(val)
@@ -245,7 +227,6 @@
       .slice(-HISTORY_LIMIT);
   }
 
-  /* ---------- 화면 전환 (기록 보기는 내 화면에서만) ---------- */
   function openHistory() {
     mainScreen.hidden = true;
     historyScreen.hidden = false;
@@ -261,7 +242,6 @@
   recordBtn.addEventListener('click', openHistory);
   backBtn.addEventListener('click', closeHistory);
 
-  /* ---------- 동기화 ---------- */
   const channel = new BroadcastChannel(CHANNEL_NAME);
   let fb = null;
   let stateRef = null;
@@ -309,13 +289,11 @@
     });
   }
 
-  /* ---------- 콕 ---------- */
   pokeBtn.addEventListener('click', () => {
     publishState({ mode: CURRENT_ROLE === 'aunt' ? 'poke_aunt' : 'poke_grandma', sender: CURRENT_ROLE });
     setStatus('');
   });
 
-  /* ---------- 터치할 때도 버튼이 커지도록 ---------- */
   document.querySelectorAll('.icon-btn').forEach((btn) => {
     btn.addEventListener('touchstart', () => btn.classList.add('pressed'), { passive: true });
     ['touchend', 'touchcancel'].forEach((ev) =>
@@ -323,7 +301,6 @@
     );
   });
 
-  /* ---------- 마이크 (한 번 누르면 시작, 다시 누르면 끝) ---------- */
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   let recognition = null;
   let finalText = '';
@@ -334,8 +311,6 @@
     return (raw || '').replace(/\s+/g, ' ').trim();
   }
 
-  /* "경로당에 도착했어" / "집에 왔어" → "경로당에 도착했어요" (느낌표 없음)
-     도착 이야기가 아니거나 질문이면 말한 그대로 보여준다. */
   function formatMessage(raw) {
     const text = cleanText(raw);
     if (!text) return '';
@@ -419,7 +394,6 @@
         if (r.isFinal) finalText += ' ' + r[0].transcript;
         else interimText += r[0].transcript;
       }
-      // 말하는 동안 말풍선에 실시간으로 보여주기 (상대 화면에도)
       publishState({
         mode: 'voice',
         sender: CURRENT_ROLE,
@@ -442,9 +416,8 @@
 
     recognition.onend = () => {
       if (!isRecording) return;
-      // 크롬은 조용하면 스스로 끝나기도 함 → 사용자가 다시 누르기 전까진 계속 듣기
       if (!stopRequested) {
-        try { recognition.start(); return; } catch (_) { /* fall through */ }
+        try { recognition.start(); return; } catch (_) {}
       }
       recognition = null;
       finishRecording();
